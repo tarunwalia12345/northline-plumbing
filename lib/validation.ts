@@ -1,0 +1,11 @@
+import { z } from "zod";
+import { SERVICES,TIMES } from "./constants";
+export const normalizePostcode=(s:string)=>s.toUpperCase().replace(/\s+/g,"");
+export const postcode=z.string().trim().max(12).refine(s=>/^(GIR0AA|[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2})$/.test(normalizePostcode(s)),"Enter a valid full UK postcode.");
+export const coverageSchema=z.object({postcode});
+export const service=z.string().refine(s=>SERVICES.some(v=>v.id===s),"Select a service.");
+export const estimatorSchema=z.object({service,property:z.enum(["flat","terraced","semi","detached"]),urgency:z.enum(["standard","next","emergency"])});
+export const quoteSchema=z.object({name:z.string().trim().min(2,"Enter your name.").max(100),phone:z.string().trim().max(30).refine(s=>/^(?:\+44|0)\d{9,10}$/.test(s.replace(/[\s()-]/g,"")),"Enter a valid UK phone number."),postcode,service,message:z.string().trim().min(5,"Tell us a little about the job.").max(2000),time:z.string().refine(s=>TIMES.some(t=>t===s),"Choose a preferred time."),website:z.string().max(0).optional()});
+export type Quote=z.infer<typeof quoteSchema>;
+export type Estimate=z.infer<typeof estimatorSchema>;
+export type Coverage=z.infer<typeof coverageSchema>;

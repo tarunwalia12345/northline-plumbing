@@ -1,0 +1,3 @@
+import type { Config } from "tailwindcss";
+import animate from "tailwindcss-animate";
+export default {content:["./app/**/*.{ts,tsx}","./components/**/*.{ts,tsx}"],theme:{extend:{colors:{navy:"#0B3C5D",orange:"#F28C28",paper:"#F7F7F5",ink:"#1E2329",border:"#dce3e8",background:"#fff",foreground:"#1E2329",primary:{DEFAULT:"#0B3C5D",foreground:"#fff"},muted:{DEFAULT:"#F7F7F5",foreground:"#52616c"},accent:{DEFAULT:"#F28C28",foreground:"#1E2329"}},fontFamily:{heading:["var(--font-manrope)","sans-serif"],sans:["var(--font-inter)","sans-serif"]},borderRadius:{lg:".75rem",md:".5rem",sm:".25rem"}}},plugins:[animate]} satisfies Config;
